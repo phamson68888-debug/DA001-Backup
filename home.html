@@ -1,0 +1,1020 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Cửa hàng công nghệ</title>
+
+    <style>
+        /* ===== 1. GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 65px 0;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+        }
+
+        .section-title a {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* ===== 2. TOP BAR ===== */
+        .top-bar {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 9px;
+            font-size: 13px;
+        }
+
+        /* ===== 3. HEADER ===== */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #2563eb;
+            white-space: nowrap;
+        }
+
+        .search-box {
+            display: flex;
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px 0 0 6px;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        /* ===== 4. NAVIGATION ===== */
+        .navigation {
+            background: #2563eb;
+            color: white;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            padding: 14px 0;
+        }
+
+        .nav-menu a:hover {
+            color: #bfdbfe;
+        }
+
+        /* ===== 5. HERO BANNER ===== */
+        .hero {
+            padding: 35px 0;
+        }
+
+        .hero-banner {
+            min-height: 420px;
+            border-radius: 15px;
+            background:
+                linear-gradient(90deg, rgba(15,23,42,.95), rgba(15,23,42,.2)),
+                url("https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1600")
+                center/cover;
+            display: flex;
+            align-items: center;
+            padding: 60px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero-content span {
+            color: #93c5fd;
+            font-weight: bold;
+        }
+
+        .hero-content h1 {
+            font-size: 46px;
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .hero-content p {
+            margin-bottom: 25px;
+            color: #e2e8f0;
+        }
+
+        /* ===== 6. CATEGORIES ===== */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            transition: .3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: #2563eb;
+        }
+
+        .category-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .category-card h3 {
+            font-size: 15px;
+        }
+
+        /* ===== 7. PRODUCT GRID ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,.08);
+        }
+
+        .product-image {
+            height: 210px;
+            position: relative;
+            background: white;
+            padding: 15px;
+        }
+
+        .product-image img {
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-label {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ef4444;
+            color: white;
+            font-size: 12px;
+            padding: 4px 9px;
+            border-radius: 4px;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            font-size: 16px;
+            min-height: 50px;
+        }
+
+        .rating {
+            color: #f59e0b;
+            margin: 8px 0;
+        }
+
+        .price {
+            color: #dc2626;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .old-price {
+            color: #94a3b8;
+            text-decoration: line-through;
+            font-size: 13px;
+            margin-left: 8px;
+        }
+
+        .product-info button {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        /* ===== 8. PROMOTION BANNER ===== */
+        .promotion-banner {
+            background: #dbeafe;
+            border-radius: 12px;
+            padding: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .promotion-banner h2 {
+            font-size: 30px;
+            color: #1e40af;
+        }
+
+        .promotion-banner p {
+            margin: 10px 0 20px;
+        }
+
+        .promotion-banner img {
+            max-width: 300px;
+            height: 200px;
+            border-radius: 10px;
+        }
+
+        /* ===== 9. BEST SELLERS ===== */
+        .best-sellers {
+            background: #eff6ff;
+        }
+
+        /* ===== 10. SPECIAL OFFER ===== */
+        .special-offer {
+            background: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .special-offer h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .special-offer p {
+            margin-bottom: 25px;
+        }
+
+        .special-offer .btn {
+            background: white;
+            color: #1e40af;
+        }
+
+        /* ===== 11. TESTIMONIALS ===== */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .testimonial-card p {
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        .testimonial-card h3 {
+            font-size: 16px;
+            color: #2563eb;
+        }
+
+        /* ===== 12. BLOG ===== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .blog-card img {
+            height: 200px;
+        }
+
+        .blog-info {
+            padding: 20px;
+        }
+
+        .blog-info small {
+            color: #64748b;
+        }
+
+        .blog-info h3 {
+            margin: 10px 0;
+        }
+
+        .blog-info p {
+            color: #64748b;
+        }
+
+        /* ===== 13. NEWSLETTER ===== */
+        .newsletter {
+            background: #dbeafe;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 10px;
+        }
+
+        .newsletter p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px 0 0 6px;
+        }
+
+        .newsletter-form button {
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* ===== 14. FOOTER ===== */
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 55px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .footer h3 {
+            margin-bottom: 18px;
+        }
+
+        .footer p,
+        .footer li {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer a:hover {
+            color: #93c5fd;
+        }
+
+        .copyright {
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* ===== 15. RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header-main {
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                order: 3;
+                max-width: 100%;
+                flex-basis: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-menu {
+                gap: 15px;
+                overflow-x: auto;
+                font-size: 13px;
+            }
+
+            .hero-banner {
+                padding: 30px;
+                min-height: 350px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-grid,
+            .testimonial-grid,
+            .blog-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .promotion-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px;
+            }
+
+            .promotion-banner img {
+                max-width: 100%;
+            }
+
+            .section-title h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. TOP BAR -->
+    <div class="top-bar">
+        🎉 Ưu đãi đặc biệt: Giảm đến 50% cho đơn hàng đầu tiên 10 suất nhanh nhất!
+    </div>
+
+    <!-- 2. HEADER -->
+    <header class="header">
+        <div class="container header-main">
+
+            <a href="#" class="logo">TechStore</a>
+
+            <form class="search-box">
+                <input type="search" placeholder="Tìm kiếm sản phẩm...">
+                <button type="submit">Tìm kiếm</button>
+            </form>
+
+            <div class="header-actions">
+                <a href="#">👤 Tài khoản</a>
+                <a href="#">🛒 Giỏ hàng (0)</a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 3. NAVIGATION -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#categories">Danh mục</a></li>
+                <li><a href="#products">Sản phẩm</a></li>
+                <li><a href="#promotion">Khuyến mãi</a></li>
+                <li><a href="#blog">Tin tức</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- 4. HERO BANNER -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-banner">
+                    <div class="hero-content">
+                        <span>SIÊU ƯU ĐÃI MÙA MUA SẮM</span>
+
+                        <h1>Công nghệ hiện đại – Cuộc sống thông minh</h1>
+
+                        <p>
+                            Khám phá những sản phẩm công nghệ mới nhất
+                            với mức giá hấp dẫn và chất lượng hàng đầu.
+                        </p>
+
+                        <a href="#products" class="btn">
+                            Mua sắm ngay
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CATEGORIES -->
+        <section class="section" id="categories">
+            <div class="container">
+
+                <div class="section-title">
+                    <h2>Danh mục sản phẩm</h2>
+                    <a href="#">Xem tất cả →</a>
+                </div>
+
+                <div class="category-grid">
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">💻</div>
+                        <h3>Laptop</h3>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">📱</div>
+                        <h3>Điện thoại</h3>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">🎧</div>
+                        <h3>Tai nghe</h3>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">⌚</div>
+                        <h3>Đồng hồ</h3>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">⌨️</div>
+                        <h3>Phụ kiện</h3>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">📷</div>
+                        <h3>Thiết bị số</h3>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FEATURED PRODUCTS -->
+        <section class="section" id="products">
+            <div class="container">
+
+                <div class="section-title">
+                    <h2>Sản phẩm nổi bật</h2>
+                    <a href="#">Xem tất cả →</a>
+                </div>
+
+                <div class="product-grid">
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <span class="product-label">-15%</span>
+                            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600"
+                                 alt="Laptop cao cấp">
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Laptop Pro 14 inch</h3>
+                            <div class="rating">★★★★★</div>
+                            <span class="price">25.990.000đ</span>
+                            <span class="old-price">30.000.000đ</span>
+                            <button class="btn">Thêm vào giỏ</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <span class="product-label">-10%</span>
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
+                                 alt="Điện thoại thông minh">
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Smartphone thế hệ mới</h3>
+                            <div class="rating">★★★★★</div>
+                            <span class="price">18.990.000đ</span>
+                            <span class="old-price">21.000.000đ</span>
+                            <button class="btn">Thêm vào giỏ</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <span class="product-label">Mới</span>
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
+                                 alt="Tai nghe không dây">
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Tai nghe không dây</h3>
+                            <div class="rating">★★★★☆</div>
+                            <span class="price">2.490.000đ</span>
+                            <span class="old-price">2.990.000đ</span>
+                            <button class="btn">Thêm vào giỏ</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <span class="product-label">-20%</span>
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
+                                 alt="Đồng hồ thông minh">
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Đồng hồ thông minh</h3>
+                            <div class="rating">★★★★★</div>
+                            <span class="price">3.990.000đ</span>
+                            <span class="old-price">4.990.000đ</span>
+                            <button class="btn">Thêm vào giỏ</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. PROMOTION BANNER -->
+        <section class="section" id="promotion">
+            <div class="container">
+                <div class="promotion-banner">
+
+                    <div>
+                        <h2>Ưu đãi công nghệ cực lớn!</h2>
+                        <p>
+                            Giảm giá lên đến 30% cho nhiều sản phẩm
+                            trong chương trình khuyến mãi.
+                        </p>
+                        <a href="#products" class="btn">Khám phá ngay</a>
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700"
+                         alt="Laptop khuyến mãi">
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. BEST SELLERS -->
+        <section class="section best-sellers">
+            <div class="container">
+
+                <div class="section-title">
+                    <h2>Sản phẩm bán chạy</h2>
+                    <a href="#">Xem tất cả →</a>
+                </div>
+
+                <div class="product-grid">
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600"
+                                 alt="Đồng hồ">
+                        </div>
+                        <div class="product-info">
+                            <h3>Đồng hồ thông minh Sport</h3>
+                            <div class="rating">★★★★★</div>
+                            <span class="price">2.990.000đ</span>
+                            <button class="btn">Thêm vào giỏ</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600"
+                                 alt="Tai nghe">
+                        </div>
+                        <div class="product-info">
+                            <h3>Tai nghe Bluetooth Pro</h3>
+                            <div class="rating">★★★★★</div>
+                            <span class="price">1.890.000đ</span>
+                            <button class="btn">Thêm vào giỏ</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=600"
+                                 alt="Chuột máy tính">
+                        </div>
+                        <div class="product-info">
+                            <h3>Chuột không dây</h3>
+                            <div class="rating">★★★★☆</div>
+                            <span class="price">590.000đ</span>
+                            <button class="btn">Thêm vào giỏ</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600"
+                                 alt="Bàn phím">
+                        </div>
+                        <div class="product-info">
+                            <h3>Bàn phím cơ Gaming</h3>
+                            <div class="rating">★★★★★</div>
+                            <span class="price">1.290.000đ</span>
+                            <button class="btn">Thêm vào giỏ</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. SPECIAL OFFER -->
+        <section class="special-offer">
+            <div class="container">
+                <h2>Ngày hội mua sắm TechStore</h2>
+                <p>
+                    Săn ưu đãi hấp dẫn – Tiết kiệm đến 5.000.000đ
+                </p>
+                <a href="#products" class="btn">Mua sắm ngay</a>
+            </div>
+        </section>
+
+        <!-- 10. CUSTOMER REVIEWS -->
+        <section class="section">
+            <div class="container">
+
+                <div class="section-title">
+                    <h2>Khách hàng nói gì về chúng tôi?</h2>
+                </div>
+
+                <div class="testimonial-grid">
+
+                    <article class="testimonial-card">
+                        <div class="rating">★★★★★</div>
+                        <p>
+                            Sản phẩm chất lượng tốt, giao hàng nhanh
+                            và nhân viên tư vấn rất nhiệt tình.
+                        </p>
+                        <h3>Nguyễn Minh Anh</h3>
+                        <small>Khách hàng tại Hà Nội</small>
+                    </article>
+
+                    <article class="testimonial-card">
+                        <div class="rating">★★★★★</div>
+                        <p>
+                            Giá cả hợp lý, sản phẩm đúng mô tả.
+                            Tôi sẽ tiếp tục mua hàng tại đây.
+                        </p>
+                        <h3>Trần Quốc Huy</h3>
+                        <small>Khách hàng tại Đà Nẵng</small>
+                    </article>
+
+                    <article class="testimonial-card">
+                        <div class="rating">★★★★★</div>
+                        <p>
+                            Dịch vụ chăm sóc khách hàng tốt,
+                            chính sách bảo hành rõ ràng.
+                        </p>
+                        <h3>Lê Thu Hà</h3>
+                        <small>Khách hàng tại TP.HCM</small>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. BLOG -->
+        <section class="section best-sellers" id="blog">
+            <div class="container">
+
+                <div class="section-title">
+                    <h2>Tin tức công nghệ</h2>
+                    <a href="#">Xem tất cả →</a>
+                </div>
+
+                <div class="blog-grid">
+
+                    <article class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+                             alt="Tin tức công nghệ">
+                        <div class="blog-info">
+                            <small>15/12/2026</small>
+                            <h3>Xu hướng công nghệ mới năm 2027</h3>
+                            <p>
+                                Khám phá những công nghệ nổi bật
+                                đang thay đổi cuộc sống.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700"
+                             alt="Thiết bị công nghệ">
+                        <div class="blog-info">
+                            <small>12/12/2026</small>
+                            <h3>Cách chọn laptop phù hợp</h3>
+                            <p>
+                                Những tiêu chí quan trọng khi
+                                chọn mua laptop mới.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=700"
+                             alt="Thiết bị điện tử">
+                        <div class="blog-info">
+                            <small>10/12/2026</small>
+                            <h3>Thiết bị thông minh cho gia đình</h3>
+                            <p>
+                                Biến ngôi nhà của bạn thành
+                                không gian sống thông minh.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. NEWSLETTER -->
+        <section class="section newsletter">
+            <div class="container">
+
+                <h2>Đăng ký nhận ưu đãi</h2>
+
+                <p>
+                    Nhận thông tin sản phẩm mới và khuyến mãi
+                    đặc biệt từ TechStore.
+                </p>
+
+                <form class="newsletter-form">
+                    <input type="email"
+                           placeholder="Nhập email của bạn..."
+                           required>
+                    <button type="submit" class="btn">
+                        Đăng ký
+                    </button>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 13. FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+                    <h3>TechStore</h3>
+                    <p>
+                        Cửa hàng công nghệ uy tín, chuyên cung cấp
+                        laptop, điện thoại và phụ kiện chính hãng.
+                    </p>
+                    <p>📍 Địa chỉ: Hà Nội, Việt Nam</p>
+                    <p>📞 Hotline: 1900 1234</p>
+                    <p>✉️ Email: support@techstore.vn</p>
+                </div>
+
+                <div>
+                    <h3>Về chúng tôi</h3>
+                    <ul>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                        <li><a href="#">Tin tức</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Hỗ trợ khách hàng</h3>
+                    <ul>
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Chính sách bảo hành</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Chính sách vận chuyển</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Thanh toán</h3>
+                    <ul>
+                        <li>Thanh toán tiền mặt</li>
+                        <li>Chuyển khoản ngân hàng</li>
+                        <li>Ví điện tử</li>
+                        <li>Thanh toán khi nhận hàng</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 TechStore. Bản quyền thuộc về TechStore.
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>
